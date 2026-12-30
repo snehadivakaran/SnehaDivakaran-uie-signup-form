@@ -1,0 +1,66 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --app-blue: #043f77;
+  --app-blue-dark: #032f5a;
+  --app-blue-mid: #25699f;
+  --app-blue-soft: #d7e7f4;
+  --app-blue-pale: #f0f6fb;
+  --app-ink: #173349;
+  --app-muted: #687c8d;
+  --app-line: #e2eaf1;
+  --mat-sys-primary: #043f77;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #d7e7f4;
+  --mat-sys-on-primary-container: #001d35;
+  --mat-sys-primary-fixed: #d7e7f4;
+  --mat-sys-primary-fixed-dim: #b2cde3;
+  --mat-sys-on-primary-fixed: #001d35;
+  --mat-sys-on-primary-fixed-variant: #244b6c;
+  --mat-sys-inverse-primary: #b2cde3;
+  --mat-sys-secondary: #466783;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: #dce8f2;
+  --mat-sys-on-secondary-container: #1b3449;
+  --mat-sys-secondary-fixed: #dce8f2;
+  --mat-sys-secondary-fixed-dim: #c0d3e2;
+  --mat-sys-on-secondary-fixed: #102a3f;
+  --mat-sys-on-secondary-fixed-variant: #304d66;
+  --mat-sys-tertiary: #315d82;
+  --mat-sys-on-tertiary: #ffffff;
+  --mat-sys-tertiary-container: #d7e7f4;
+  --mat-sys-on-tertiary-container: #173349;
+  --mat-sys-surface-tint: #043f77;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--app-blue-pale);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: var(--app-blue-soft);
+  color: var(--app-ink);
+}
+
+.signup-layout .field .mat-mdc-text-field-wrapper {
+  box-shadow: 0 2px 6px rgb(4 63 119 / 12%);
+  transition: box-shadow 160ms ease;
+}

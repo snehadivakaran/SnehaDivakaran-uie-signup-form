@@ -1,0 +1,231 @@
+:host {
+  display: flex;
+  flex: 1;
+}
+
+.customers-page {
+  width: 100%;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 3vw, 2.5rem);
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: #315d82;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+}
+
+.eyebrow-line {
+  width: 1.5rem;
+  height: 1px;
+  background: #78a7ce;
+}
+
+h1 {
+  margin: 0.9rem 0 0.45rem;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 550;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+}
+
+.page-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.back-link {
+  flex: 0 0 auto;
+  margin-bottom: 0.2rem;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  background-color: #043f77;
+  color: #fff;
+  --mat-button-text-label-text-color: #fff;
+}
+
+.back-link:hover span,
+.back-link:focus-visible span {
+  color: #fff;
+}
+
+.table-card {
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(125 190 230 / 26%);
+  --mat-card-outlined-outline-color: #78a7ce;
+}
+
+.table-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+  border-bottom: 1px solid #d3e4f0;
+}
+
+.table-card-heading mat-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.table-card-heading mat-card-subtitle {
+  color: #7b8fa1;
+  font-size: 0.75rem;
+}
+
+.refresh-button {
+  flex: 0 0 auto;
+}
+
+.refresh-button:hover:not(:disabled),
+.details-button:hover:not(:disabled) {
+  background-color: #043f77;
+  color: #fff;
+  --mat-button-outlined-label-text-color: #fff;
+  --mat-button-outlined-outline-color: #043f77;
+}
+
+.refresh-button svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.table-card-content {
+  padding: 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.customers-table {
+  width: 100%;
+  min-width: 720px;
+}
+
+.customers-table .mat-mdc-header-cell,
+.customers-table .mat-mdc-cell {
+  padding: 0.95rem 1rem;
+  white-space: nowrap;
+}
+
+.customers-table .mat-mdc-header-cell {
+  background: #f5f8fb;
+  color: #687c8d;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-bottom-color: #c9dced;
+}
+
+.customers-table .mat-mdc-cell {
+  color: #36536b;
+  font-size: 0.78rem;
+  border-bottom-color: #dce8f2;
+}
+
+.customers-table .mat-mdc-header-cell:first-child,
+.customers-table .mat-mdc-cell:first-child {
+  padding-left: 1.5rem;
+}
+
+.customers-table .mat-mdc-header-cell:last-child,
+.customers-table .mat-mdc-cell:last-child {
+  padding-right: 1.5rem;
+}
+
+.customers-table .mat-mdc-row:hover {
+  background: #f8fbfe;
+}
+
+.customers-table .mat-mdc-cell a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.customers-table .mat-mdc-cell a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.customer-id {
+  color: #7b8fa1;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.7rem;
+}
+
+.action-cell {
+  text-align: right;
+}
+
+.details-button {
+  white-space: nowrap;
+}
+
+.table-message {
+  margin: 0;
+  padding: 3.5rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.loading-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.error-message {
+  color: #a34a3c;
+}
+
+.error-message p {
+  margin: 0 0 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .table-card-heading {
+    padding: 1.1rem;
+  }
+
+  .customers-table .mat-mdc-header-cell:first-child,
+  .customers-table .mat-mdc-cell:first-child {
+    padding-left: 1.1rem;
+  }
+
+  .customers-table .mat-mdc-header-cell:last-child,
+  .customers-table .mat-mdc-cell:last-child {
+    padding-right: 1.1rem;
+  }
+
+}

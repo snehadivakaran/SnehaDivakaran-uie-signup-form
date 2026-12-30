@@ -1,0 +1,29 @@
+<main class="page-shell">
+  <mat-toolbar class="site-header" color="primary">
+    <a mat-button class="brand" routerLink="/" aria-label="MarketConnect home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M5 18.5 12.5 11l5 5L27 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20.5 6.5H27V13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M5 24h22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="brand-name">market<span class="brand-light">connect</span></span>
+    </a>
+    <div class="header-actions">
+      <span class="header-note"><span class="status-dot"></span> A brighter energy future, together</span>
+      <a mat-button class="customers-link" routerLink="/customers">
+        Customer list <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </mat-toolbar>
+
+  <div class="page-content">
+    <router-outlet />
+  </div>
+
+  <mat-toolbar class="site-footer">
+    <span>© MarketConnect</span>
+    <span>Powering connection, one person at a time.</span>
+  </mat-toolbar>
+</main>

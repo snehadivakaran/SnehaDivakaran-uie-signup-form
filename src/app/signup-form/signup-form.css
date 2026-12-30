@@ -1,0 +1,382 @@
+:host {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.signup-layout {
+  display: grid;
+  width: 100%;
+  flex: 1;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 480px);
+  gap: clamp(3rem, 8vw, 8rem);
+  padding: 4.2rem clamp(1rem, 3vw, 2.5rem) 4.8rem;
+}
+
+.intro {
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: #315d82;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+}
+
+.eyebrow-line {
+  width: 1.5rem;
+  height: 1px;
+  background: #78a7ce;
+}
+
+h1 {
+  position: relative;
+  z-index: 1;
+  margin: 1.35rem 0 1.1rem;
+  font-size: clamp(3.35rem, 5.6vw, 5.35rem);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 0.99;
+}
+
+h1 span {
+  color: var(--brand);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.065em;
+}
+
+.intro-copy {
+  max-width: 425px;
+  margin: 1.4rem 0 0;
+  color: #65798a;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.community-note {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.4rem;
+}
+
+.community-note p {
+  margin: 0;
+  color: #728394;
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.community-note strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.community-image {
+  display: block;
+  width: 4.4rem;
+  height: 2.1rem;
+  flex: 0 0 auto;
+  border: 2px solid #f6f9fc;
+  border-radius: 1.05rem;
+  object-fit: cover;
+}
+
+.sunburst {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid rgb(4 63 119 / 14%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sunburst-one {
+  top: -4.7rem;
+  right: -0.4rem;
+  width: 13rem;
+  height: 13rem;
+}
+
+.sunburst-two {
+  top: -3rem;
+  right: 1.3rem;
+  width: 9.6rem;
+  height: 9.6rem;
+}
+
+.form-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  box-shadow: 0 12px 32px rgb(125 190 230 / 30%);
+  text-shadow: 0 1px 2px rgb(125 190 230 / 22%);
+  --mat-card-outlined-container-color: #fff;
+  --mat-card-outlined-outline-color: rgb(4 63 119 / 12%);
+  --mat-card-outlined-container-shape: 1.1rem;
+}
+
+.card-kicker {
+  margin: 0;
+  color: #8297a9;
+  font-size: 0.61rem;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+}
+
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.55rem 0 1.35rem;
+}
+
+.card-heading mat-card-title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.card-heading mat-card-subtitle {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.step-badge {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #d9e5ef;
+  border-radius: 50%;
+  color: #456b8c;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.form-card mat-card-content {
+  padding: 0;
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.2rem 0.9rem;
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+}
+
+.field input[matInput] {
+  padding-inline-start: 0.35rem;
+}
+
+.field mat-error {
+  color: #b3261e;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.submission-error {
+  margin: 0 0 0.75rem;
+  color: #b3261e;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.65rem;
+  border: 1px solid transparent;
+  box-shadow: 0 3px 8px rgb(4 63 119 / 18%);
+  color: #fff;
+  --mat-button-filled-label-text-color: #fff;
+  transition: box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  white-space: nowrap;
+}
+
+.submit-button > span {
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.submit-button:hover:not(:disabled) {
+  background-color: #6fb7f1;
+  border-color: #043f77;
+  color: #043f77;
+  box-shadow: 0 4px 10px rgb(4 63 119 / 22%);
+  --mat-button-filled-container-color: #d7e7f4;
+  --mat-button-filled-label-text-color: #043f77;
+}
+
+.submit-button:hover:not(:disabled) > span {
+  color: #043f77;
+}
+
+.privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  margin: 0.9rem 0 0;
+  color: #778a9a;
+  font-size: 0.68rem;
+}
+
+.privacy-note svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 1.1rem 1.5rem 0;
+  padding: 1rem 0 0.25rem;
+  border-top: 1px solid #e8eff5;
+  color: #8192a1;
+  font-size: 0.7rem;
+}
+
+.footer-spark {
+  color: #4f86b3;
+  font-size: 0.8rem;
+}
+
+.success-panel {
+  padding: 1.55rem 0 1.35rem;
+  text-align: center;
+}
+
+.success-icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #e8f1f8;
+  color: var(--brand);
+}
+
+.success-icon svg {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.success-panel h3 {
+  margin: 1rem 0 0.45rem;
+  font-size: 1.28rem;
+  letter-spacing: -0.035em;
+}
+
+.success-panel p {
+  max-width: 290px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .signup-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+    gap: 2.5rem;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 6.2vw, 4.4rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .signup-layout {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3.2rem clamp(1rem, 5vw, 2rem);
+  }
+
+  .intro {
+    padding: 0;
+  }
+
+  h1 {
+    margin-top: 1.15rem;
+    font-size: clamp(3.25rem, 11vw, 4.6rem);
+  }
+
+  .intro-copy {
+    max-width: 440px;
+    margin-top: 1rem;
+    font-size: 0.92rem;
+  }
+
+  .community-note {
+    margin-top: 1.5rem;
+  }
+
+  .sunburst-one {
+    top: -2.5rem;
+    right: -2rem;
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .sunburst-two {
+    top: -1.3rem;
+    right: -0.8rem;
+    width: 6.8rem;
+    height: 6.8rem;
+  }
+
+  .form-card {
+    padding: 1.4rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .field-full {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

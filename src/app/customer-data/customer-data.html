@@ -1,0 +1,97 @@
+<section class="customers-page" aria-labelledby="customers-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> YOUR COMMUNITY</p>
+      <h1 id="customers-title">Customer sign-ups</h1>
+      <p class="page-description">Everyone who has joined the MarketConnect community.</p>
+    </div>
+    <a mat-button color="primary" class="back-link" routerLink="/">
+      <span aria-hidden="true">←</span> Back to sign up
+    </a>
+  </div>
+
+  <mat-card class="table-card" appearance="outlined">
+    <mat-card-header class="table-card-heading">
+      <mat-card-title>All customers</mat-card-title>
+      @if (!isLoading && !errorMessage) {
+        <mat-card-subtitle>
+          {{ customers.length }} {{ customers.length === 1 ? 'customer' : 'customers' }} registered
+        </mat-card-subtitle>
+      }
+      <button
+        mat-stroked-button
+        color="primary"
+        class="refresh-button"
+        type="button"
+        (click)="loadCustomers()"
+        [disabled]="isLoading"
+      >
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M16 7.5A6.5 6.5 0 0 0 4.7 5.2L3 7m0 0V3.5M3 7h3.5M4 12.5a6.5 6.5 0 0 0 11.3 2.3L17 13m0 0v3.5M17 13h-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Refresh
+      </button>
+    </mat-card-header>
+
+    <mat-card-content class="table-card-content">
+      @if (isLoading) {
+        <div class="table-message loading-message" role="status">
+          <mat-spinner color="primary" diameter="32" aria-label="Loading customer data"></mat-spinner>
+          <span>Loading customer data…</span>
+        </div>
+      } @else if (errorMessage) {
+        <div class="table-message error-message" role="alert">
+          <p>{{ errorMessage }}</p>
+          <button mat-flat-button color="primary" class="retry-button" type="button" (click)="loadCustomers()">
+            Try again
+          </button>
+        </div>
+      } @else if (customers.length === 0) {
+        <p class="table-message">No sign-ups yet. New customers will appear here.</p>
+      } @else {
+        <div class="table-scroll">
+          <table mat-table [dataSource]="customers" class="customers-table" aria-label="Registered customers">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>Customer ID</th>
+              <td mat-cell *matCellDef="let customer" class="customer-id">{{ customer.id }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="firstName">
+              <th mat-header-cell *matHeaderCellDef>First name</th>
+              <td mat-cell *matCellDef="let customer">{{ customer.firstName }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="lastName">
+              <th mat-header-cell *matHeaderCellDef>Last name</th>
+              <td mat-cell *matCellDef="let customer">{{ customer.lastName }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef>Email address</th>
+              <td mat-cell *matCellDef="let customer">
+                <a [href]="'mailto:' + customer.email">{{ customer.email }}</a>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="createdAt">
+              <th mat-header-cell *matHeaderCellDef>Date added</th>
+              <td mat-cell *matCellDef="let customer">{{ customer.createdAt | date: 'medium' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="action">
+              <th mat-header-cell *matHeaderCellDef>Action</th>
+              <td mat-cell *matCellDef="let customer" class="action-cell">
+                <button mat-stroked-button color="primary" class="details-button" type="button">
+                  Add more
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let customer; columns: displayedColumns"></tr>
+          </table>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</section>
